@@ -1,0 +1,101 @@
+name: Setup XPhage
+description: Install the XPhage compiler, XPM and xforge in GitHub Actions
+author: AeonCoreX
+branding:
+  icon: zap
+  color: purple
+
+inputs:
+  version:
+    description: XPhage compiler version to install (for example 0.1.1), or latest
+    required: false
+    default: latest
+  xpm-version:
+    description: XPM version to install, or latest
+    required: false
+    default: latest
+  xforge-version:
+    description: xforge version to install, or latest
+    required: false
+    default: latest
+  components:
+    description: >-
+      Space or comma separated extra components. Supported: xpm.
+      Use "none" to install only the compiler and xforge.
+    required: false
+    default: xpm
+  cache:
+    description: Cache the installed toolchain between runs
+    required: false
+    default: "true"
+
+outputs:
+  xphage-version:
+    description: Installed XPhage compiler version
+    value: ${{ steps.resolve.outputs.xphage-version }}
+  xpm-version:
+    description: Installed XPM version (empty when the xpm component is disabled)
+    value: ${{ steps.resolve.outputs.xpm-version }}
+  xforge-version:
+    description: Installed xforge version
+    value: ${{ steps.resolve.outputs.xforge-version }}
+  cache-hit:
+    description: Whether the toolchain cache was restored
+    value: ${{ steps.cache.outputs.cache-hit }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve versions
+      id: resolve
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_XPM_VERSION: ${{ inputs.xpm-version }}
+        INPUT_XFORGE_VERSION: ${{ inputs.xforge-version }}
+        INPUT_COMPONENTS: ${{ inputs.components }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/resolve.sh"
+
+    - name: Cache XPhage toolchain
+      id: cache
+      if: inputs.cache == 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.xphage
+        key: >-
+          setup-xphage-${{ runner.os }}-${{ runner.arch }}-${{
+          steps.resolve.outputs.xphage-version }}-${{
+          steps.resolve.outputs.xforge-version }}-${{
+          steps.resolve.outputs.xpm-version }}-${{ inputs.components }}
+
+    - name: Install XPhage (Linux and macOS)
+      if: runner.os != 'Windows' && steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        XPHAGE_VERSION: ${{ steps.resolve.outputs.xphage-version }}
+        XPM_VERSION: ${{ steps.resolve.outputs.xpm-version }}
+        XFORGE_VERSION: ${{ steps.resolve.outputs.xforge-version }}
+        COMPONENTS: ${{ inputs.components }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/install.sh"
+
+    - name: Install XPhage (Windows)
+      if: runner.os == 'Windows' && steps.cache.outputs.cache-hit != 'true'
+      shell: pwsh
+      env:
+        XPHAGE_VERSION: ${{ steps.resolve.outputs.xphage-version }}
+        XPM_VERSION: ${{ steps.resolve.outputs.xpm-version }}
+        XFORGE_VERSION: ${{ steps.resolve.outputs.xforge-version }}
+        COMPONENTS: ${{ inputs.components }}
+      run: '& "$env:GITHUB_ACTION_PATH/scripts/install.ps1"'
+
+    - name: Add XPhage to PATH
+      shell: bash
+      env:
+        XPHAGE_VERSION: ${{ steps.resolve.outputs.xphage-version }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/path.sh"
+
+    - name: Verify installation
+      shell: bash
+      env:
+        COMPONENTS: ${{ inputs.components }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/verify.sh"
