@@ -7,7 +7,16 @@ set -euo pipefail
 
 export XFORGE_HOME="${XFORGE_HOME:-$HOME/.xphage}"
 
-args=("${XFORGE_VERSION:?}" --compiler-version "${XPHAGE_VERSION:?}")
+args=("${XFORGE_VERSION:?}")
+if [ -d "$XFORGE_HOME/toolchains/${XPHAGE_VERSION:?}" ]; then
+  # The compiler installer refuses to overwrite an existing
+  # toolchain; re-running the action with the same version is a
+  # no-op for the compiler.
+  echo "XPhage ${XPHAGE_VERSION} already installed, keeping it"
+  args+=(--no-compiler)
+else
+  args+=(--compiler-version "${XPHAGE_VERSION}")
+fi
 case " $(printf '%s' "${COMPONENTS:-xpm}" | tr ',' ' ') " in
   *" xpm "*) args+=(--xpm-version "${XPM_VERSION:?}") ;;
   *) args+=(--no-xpm) ;;
