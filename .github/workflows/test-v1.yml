@@ -1,0 +1,19 @@
+name: Test v1 tag
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-v1:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: xphage-lang/setup-xphage@v1
+      - run: |
+          xphage --version
+          xpm --version
+          xforge version
+          printf 'beam "Hello from XPhage"\n' > hello.xp
+          xphage run hello.xp
