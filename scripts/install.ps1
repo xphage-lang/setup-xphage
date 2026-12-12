@@ -15,9 +15,15 @@ try {
     -Uri "https://raw.githubusercontent.com/xphage-lang/xforge/main/scripts/install.ps1" `
     -OutFile $installer
 
-  $params = @{
-    Version         = $env:XFORGE_VERSION
-    CompilerVersion = $env:XPHAGE_VERSION
+  $params = @{ Version = $env:XFORGE_VERSION }
+  $toolchain = Join-Path $env:XFORGE_HOME "toolchains\$env:XPHAGE_VERSION"
+  if (Test-Path $toolchain) {
+    # The compiler installer refuses to overwrite an existing
+    # toolchain; re-running with the same version keeps it.
+    Write-Host "XPhage $env:XPHAGE_VERSION already installed, keeping it"
+    $params.NoCompiler = $true
+  } else {
+    $params.CompilerVersion = $env:XPHAGE_VERSION
   }
   $components = " " + ($env:COMPONENTS -replace ",", " ") + " "
   if ($components -like "* xpm *") {
