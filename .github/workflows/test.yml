@@ -52,9 +52,9 @@ jobs:
           # ships a different MinGW, so verify code generation here
           # and leave the final link to MSYS2 environments.
           'beam "Hello from XPhage"' | Set-Content hello.xp
-          $out = xphage --emit=cpp hello.xp
+          xphage --emit=cpp hello.xp
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (($out -join "`n") -notmatch "Hello from XPhage") { exit 1 }
+          if ((Get-Content a.out_gen.cpp -Raw) -notmatch "Hello from XPhage") { exit 1 }
 
       - name: Setup XPhage (pinned, no XPM, no cache)
         uses: ./
