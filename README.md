@@ -88,8 +88,10 @@ Release archives are published for:
 macOS x86_64 (Intel) is no longer supported: GitHub and Apple have
 retired the Intel Mac platform, and the extra build time and
 maintenance cost are not sustainable. Compiling programs also needs
-a system C++ compiler for the final link; GitHub-hosted runners
-already provide one.
+a system C++ compiler for the final link; Linux and macOS runners
+already provide one. On Windows the final link needs the MSYS2 g++
+toolchain the release was built with — add MSYS2 to your workflow
+before building binaries there.
 
 ## Versioning
 
