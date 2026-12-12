@@ -21,10 +21,14 @@ else
 fi
 export PATH="$bin_dir:$PATH"
 
+# Export native paths so later PowerShell steps work on Windows too.
+native() {
+  if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else printf '%s' "$1"; fi
+}
 {
-  echo "XFORGE_HOME=$xforge_home"
+  echo "XFORGE_HOME=$(native "$xforge_home")"
   toolchain_src="$xforge_home/toolchains/${XPHAGE_VERSION:?}/src"
   if [ -d "$toolchain_src" ]; then
-    echo "XPHAGE_HOME=$toolchain_src"
+    echo "XPHAGE_HOME=$(native "$toolchain_src")"
   fi
 } >> "${GITHUB_ENV:?}"
