@@ -28,6 +28,10 @@ inputs:
     description: Cache the installed toolchain between runs
     required: false
     default: "true"
+  github-token:
+    description: Token used only to resolve latest release versions
+    required: false
+    default: ${{ github.token }}
 
 outputs:
   xphage-version:
@@ -54,6 +58,7 @@ runs:
         INPUT_XPM_VERSION: ${{ inputs.xpm-version }}
         INPUT_XFORGE_VERSION: ${{ inputs.xforge-version }}
         INPUT_COMPONENTS: ${{ inputs.components }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
       run: bash "$GITHUB_ACTION_PATH/scripts/resolve.sh"
 
     - name: Cache XPhage toolchain
