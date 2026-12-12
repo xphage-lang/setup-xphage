@@ -1,18 +1,30 @@
 #!/usr/bin/env bash
 # Resolve "latest" inputs to concrete release versions so the cache
 # key and the outputs always name exactly what gets installed.
+# Uses the github.com release redirect first (no API rate limit);
+# falls back to the API, authenticated when a token is available.
 set -euo pipefail
 
 resolve() {
-  local repo="$1" want="$2" tag
+  local repo="$1" want="$2" tag="" url
   want="${want#v}"
   if [ "$want" != "latest" ] && [ -n "$want" ]; then
     printf '%s' "$want"
     return
   fi
-  tag="$(curl -fsSL "https://api.github.com/repos/${repo}/releases/latest" \
-    | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' \
-    | head -n 1)"
+  url="$(curl -sSI "https://github.com/${repo}/releases/latest" \
+    | tr -d '\r' | awk 'tolower($1)=="location:"{print $2}')"
+  tag="$(printf '%s' "$url" | sed -n 's|.*/tag/||p')"
+  if [ -z "$tag" ]; then
+    local auth=()
+    if [ -n "${GITHUB_TOKEN:-}" ]; then
+      auth=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
+    fi
+    tag="$(curl -fsSL "${auth[@]}" \
+      "https://api.github.com/repos/${repo}/releases/latest" \
+      | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' \
+      | head -n 1)" || tag=""
+  fi
   if [ -z "$tag" ]; then
     echo "::error::Could not resolve the latest release of ${repo}" >&2
     exit 1
