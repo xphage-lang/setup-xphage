@@ -94,8 +94,16 @@ runs:
         XPHAGE_VERSION: ${{ steps.resolve.outputs.xphage-version }}
       run: bash "$GITHUB_ACTION_PATH/scripts/path.sh"
 
-    - name: Verify installation
+    - name: Verify installation (Linux and macOS)
+      if: runner.os != 'Windows'
       shell: bash
       env:
         COMPONENTS: ${{ inputs.components }}
       run: bash "$GITHUB_ACTION_PATH/scripts/verify.sh"
+
+    - name: Verify installation (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      env:
+        COMPONENTS: ${{ inputs.components }}
+      run: '& "$env:GITHUB_ACTION_PATH/scripts/verify.ps1"'
