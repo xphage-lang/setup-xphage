@@ -65,5 +65,11 @@ jobs:
           cache: "false"
 
       - name: Verify pinned install
+        if: runner.os != 'Windows'
         shell: bash
+        run: xphage --version
+
+      - name: Verify pinned install (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
         run: xphage --version
