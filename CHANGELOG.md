@@ -7,6 +7,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation and test examples now pin the current releases:
+  XPhage compiler 0.1.3, XPM 0.1.6 and xforge 0.1.1.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

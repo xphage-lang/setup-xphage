@@ -59,7 +59,7 @@ jobs:
       - name: Setup XPhage (pinned, no XPM, no cache)
         uses: ./
         with:
-          version: 0.1.1
+          version: 0.1.3
           xforge-version: 0.1.1
           components: none
           cache: "false"
