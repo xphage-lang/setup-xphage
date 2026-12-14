@@ -82,7 +82,7 @@ steps.
 Release archives are published for:
 
 - Linux x86_64 and ARM64 (`ubuntu-24.04`, `ubuntu-24.04-arm`)
-- macOS arm64 (`macos-15`)
+- macOS arm64 (`macos-26`)
 - Windows x86_64 and ARM64 (`windows-2022`, `windows-11-arm`)
 
 macOS x86_64 (Intel) is no longer supported: GitHub and Apple have
