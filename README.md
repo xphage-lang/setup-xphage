@@ -36,7 +36,7 @@ Pin exact versions for reproducible builds:
 ```yaml
       - uses: xphage-lang/setup-xphage@v1
         with:
-          version: 0.2.7
+          version: 0.2.8
           xpm-version: 0.1.7
           xforge-version: 0.1.1
 ```
@@ -53,7 +53,7 @@ Install only the compiler and xforge, without XPM:
 
 | Input | Default | Description |
 |---|---|---|
-| `version` | `latest` | XPhage compiler version, for example `0.2.7` |
+| `version` | `latest` | XPhage compiler version, for example `0.2.8` |
 | `xpm-version` | `latest` | XPM version |
 | `xforge-version` | `latest` | xforge version |
 | `components` | `xpm` | Extra components: `xpm`, or `none` |
