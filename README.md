@@ -53,7 +53,7 @@ Install only the compiler and xforge, without XPM:
 
 | Input | Default | Description |
 |---|---|---|
-| `version` | `latest` | XPhage compiler version, for example `0.2.3` |
+| `version` | `latest` | XPhage compiler version, for example `0.2.6` |
 | `xpm-version` | `latest` | XPM version |
 | `xforge-version` | `latest` | xforge version |
 | `components` | `xpm` | Extra components: `xpm`, or `none` |
