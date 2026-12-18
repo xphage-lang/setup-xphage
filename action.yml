@@ -7,7 +7,7 @@ branding:
 
 inputs:
   version:
-    description: XPhage compiler version to install (for example 0.3.2), or latest
+    description: XPhage compiler version to install (for example 0.3.3), or latest
     required: false
     default: latest
   xpm-version:
