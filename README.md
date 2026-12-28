@@ -37,7 +37,7 @@ Pin exact versions for reproducible builds:
       - uses: xphage-lang/setup-xphage@v1
         with:
           version: 0.3.3
-          xpm-version: 0.1.7
+          xpm-version: 0.1.8
           xforge-version: 0.1.1
 ```
 
