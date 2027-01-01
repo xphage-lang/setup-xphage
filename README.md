@@ -105,7 +105,7 @@ pin them with the inputs above when reproducibility matters.
 - [XPM](https://github.com/xphage-lang/XPM) — package manager
 - [Spore](https://github.com/xphage-lang/Spore) — package registry
 - [xforge](https://github.com/xphage-lang/xforge) — toolchain manager
-- [The XPhage Book](https://xphage-lang.github.io/book)
+- [The XPhage Book](https://xphage.eu.cc/book)
 
 ## License
 
